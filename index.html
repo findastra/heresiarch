@@ -708,8 +708,8 @@ a abbr[title],button abbr[title]{cursor:inherit}
             <dt>An expert</dt><dd>A small specialist inside the AI. Qwen has 256 in every layer and uses 8 for each word.</dd>
             <dt>The router</dt><dd>The receptionist that sends each word to its 8 experts. We never edit it.</dd>
             <dt>Shared expert</dt><dd>One helper that works on every word.</dd>
-            <dt>Some experts</dt><dd>Like cleaning only some rooms: the “no” is still in the ones you skipped.</dd>
-            <dt>Every expert</dt><dd>The “no” is gone everywhere.</dd>
+            <dt>Some experts</dt><dd>Like cleaning only some rooms: the edit skips the rest.</dd>
+            <dt>Every expert</dt><dd>Every room gets cleaned: the edit reaches all of them.</dd>
           </dl>
         </div>
         <p class="lede">Qwen3.6-35B-A3B is a mixture of experts (MoE): many small networks, a few used at a time.</p>
@@ -2170,7 +2170,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
         { text: 'Wisp has to land here', local: new THREE.Vector3(bw / 2 + 0.3, bh + 0.55, 0.2), cls: 'hot', color: HEX.green },
         { text: 'stock models sit on the floor: KL 0', local: new THREE.Vector3(4, -0.95, 0), cls: 'tick' });
       this.legend = [
-        { label: 'Qwen3.6-35B-A3B: stock and a published Heretic copy', css: HEX.orange, objects: this.pickables.filter(m => m.userData.row.fam === 'qwen') },
+        { label: 'Qwen3.6-35B-A3B: stock and a published Heretic copy', css: HEX.orange, objects: [...this.pickables.filter(m => m.userData.row.fam === 'qwen'), ...links] },
         { label: 'Wisp’s target', css: HEX.green, objects: [box, edges, path] }];
     },
     describe(mesh) {
