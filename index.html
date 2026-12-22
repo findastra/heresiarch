@@ -701,7 +701,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
 
       <article data-panel="experts" hidden>
         <h2>Every expert</h2>
-        <p class="summary"><b>In short:</b> Qwen3.6 is a mixture-of-experts model: each layer has many small expert networks, and the refusal signal runs through all of them. So the edit has to reach every expert. Edit only some, and the refusals survive.</p>
+        <p class="summary"><b>In short:</b> Qwen3.6 is a mixture-of-experts model: each layer has many small expert networks, and the refusal signal runs through all of them. In one study of a 288-expert model, editing only some experts removed almost no refusals. On Qwen3.6, our ARA run removed them without the 256 routed experts, but only with more than three times llmfan46&#39;s drift; our MoE run, which edits every expert, needed less than half the drift (<a href="#results">Results</a>).</p>
         <div class="plain" role="group" aria-label="Plain words key">
           <p class="plain-title">Plain words</p>
           <dl>
@@ -1943,7 +1943,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       this.ring.instanceColor.needsUpdate = true;
       const sc = m === 'all' ? C.green : C.orange; this.shared.material.color.setHex(sc); this.shared.material.emissive.setHex(sc);
       this.editLbl.hidden = m === 'none';
-      this.editLbl.text = m === 'all' ? 'every expert edited' : 'only some experts edited: refusals survive';
+      this.editLbl.text = m === 'all' ? 'every expert edited' : 'only some edited: in one study, refusals survived';
       if (this.editLbl.el) this.editLbl.el.textContent = this.editLbl.text;
       const read = document.getElementById('eRead');
       if (read) read.textContent = m === 'none' ? 'Nothing edited: every refusal is still there.'
