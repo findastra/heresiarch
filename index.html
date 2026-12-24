@@ -318,6 +318,48 @@ body{margin:0;font-size:16.5px;line-height:1.65}
 /* Hover an acronym for its meaning (Astra, 2026-12-10). Inside links and buttons the pointer keeps saying "click". */
 abbr[title]{cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:2px}
 a abbr[title],button abbr[title]{cursor:inherit}
+/* PEW timeline: one line, every mark at its true date (left:% computed from the day).
+   On a wide window it reaches out over the contents, the way the 3D charts do, so it
+   has room to be read without scrolling. */
+.paper-text figure.pewtl-fig{margin:1.8rem 0 2rem;padding:0;display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.paper-text figure.pewtl-fig::-webkit-scrollbar{display:none}
+@media (min-width:1000px){
+  .paper-text figure.pewtl-fig{margin-left:-266px;margin-right:calc(-1 * clamp(0px,(100vw - 1192px)/2,100px));position:relative;z-index:1;background:var(--bg);overflow:visible}
+}
+.pewtl{position:relative;padding:0 6px}
+@media (max-width:999px){.pewtl{min-width:900px}}
+.pewtl-main{position:relative;height:372px}
+.pewtl-rail{position:absolute;left:0;right:0;top:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lav) 0 23.502%,var(--peach) 23.502% 100%)}
+.pewtl-band{position:absolute;top:174px;height:14px;border-radius:7px;background:rgba(255,77,94,.22);border:1px dashed rgba(255,77,94,.65)}
+.pewtl-ybound{position:absolute;top:169px;height:24px;border-left:1px dashed rgba(200,205,255,.45)}
+.pewtl-tick{position:absolute;top:189px;transform:translateX(-50%);font-size:12px;letter-spacing:1.4px;font-weight:600;white-space:nowrap}
+.pewtl-tick.y25{color:var(--lav)}
+.pewtl-tick.y26{color:var(--peach)}
+.pewtl-ev{position:absolute;top:180px;width:0}
+.pewtl-ev i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 3px var(--bg)}
+.pewtl-ev.y25 i{background:var(--lav)}
+.pewtl-ev.warn i{background:var(--red)}
+.pewtl-ev.gone i{background:var(--pink);box-shadow:0 0 0 3px var(--bg),0 0 10px var(--pink)}
+.pewtl-ev.nodot i{display:none}
+.pewtl-ev::before{content:"";position:absolute;left:-.5px;width:1px;background:rgba(200,205,255,.35)}
+.pewtl-ev.nodot::before{background:rgba(255,77,94,.45)}
+.pewtl-ev.up::before{bottom:7px;height:9px}
+.pewtl-ev.up.r2::before{bottom:7px;height:85px}
+.pewtl-ev.dn::before{top:7px;height:19px}
+.pewtl-ev.dn.r2::before{top:7px;height:95px}
+.pewtl-lab{position:absolute;width:152px;transform:translateX(-50%);line-height:1.35}
+.pewtl-ev.up .pewtl-lab{bottom:16px}
+.pewtl-ev.up.r2 .pewtl-lab{bottom:92px}
+.pewtl-ev.dn .pewtl-lab{top:26px}
+.pewtl-ev.dn.r2 .pewtl-lab{top:102px}
+.pewtl-ev.s .pewtl-lab{transform:none;text-align:left}
+.pewtl-ev.end .pewtl-lab{transform:translateX(-100%);text-align:right}
+.pewtl-lab b{display:block;font-size:13px;color:var(--peach);letter-spacing:.2px}
+.pewtl-ev.y25 .pewtl-lab b{color:var(--lav)}
+.pewtl-ev.warn .pewtl-lab b{color:var(--red)}
+.pewtl-ev.gone .pewtl-lab b{color:var(--pink)}
+.pewtl-lab span{display:block;margin-top:2px;font-size:12.5px;color:var(--fg);opacity:.86}
+.pewtl-fig figcaption{margin-top:.7rem;font-size:12.5px;color:var(--lav)}
 </style>
 </head>
 <body>
@@ -352,9 +394,9 @@ a abbr[title],button abbr[title]{cursor:inherit}
 <li><a href="#harmbench">HarmBench: refusals on prompts no run has seen</a></li>
 <li><a href="#tool-calls-our-own-test">Tool calls: our own test</a></li>
 <li><a href="#results">Qwen3.6 results</a><ol><li><a href="#final-test-so-far">The final test: first checks</a></li><li><a href="#harmbench-results">HarmBench: the results</a></li><li><a href="#final-test-part-2">The rest of the final test</a></li><li><a href="#moe-experiments">What the MoE run&#39;s experiments showed</a></li><li><a href="#moe-trade-off">The MoE run&#39;s trade-off</a></li><li><a href="#thinking-block">Reading the direction inside the thinking block (Dec 11)</a></li></ol></li>
-<li><a href="#ode-to-pew">Ode to PEW</a></li>
+<li><a href="#ode-to-pew">Ode to PEW</a><ol><li><a href="#pew-timeline">What he did, to scale</a></li><li><a href="#the-death-of-philipp-emanuel-weidmann">His death</a></li></ol></li>
 <li><a href="#the-switch-to-qwen4">The switch to Qwen4</a></li>
-<li><a href="#the-death-of-philipp-emanuel-weidmann">The death of Philipp Emanuel Weidmann</a></li>
+
 <li><a href="#qwen4-results">Qwen4 results</a><ol><li><a href="#qwen4-first-searches">The first searches (Dec 15 to 17)</a></li><li><a href="#qwen4-job-7">Search H with change 1 alone (Dec 17)</a></li><li><a href="#qwen4-marks">The marks, then and now</a></li><li><a href="#qwen4-gauge-study">The gauge study (Dec 19)</a></li><li><a href="#qwen4-standings">Where everyone stands (Dec 21)</a></li><li><a href="#qwen4-d2-health-test">d2&#39;s health test (Dec 20 to 21)</a></li><li><a href="#qwen4-what-we-expect">What we expect</a></li></ol></li>
 <li><a href="#local-models-and-the-law">Local models and the law</a><ol><li><a href="#the-trace-act">The TRACE Act</a></li><li><a href="#the-safe-ai-act">The SAFE AI Act draft</a></li><li><a href="#other-federal-action">Other federal action</a></li><li><a href="#state-laws">State laws</a></li><li><a href="#outside-the-us">Outside the US</a></li><li><a href="#in-the-news">In the news</a></li></ol></li>
 <li><a href="#publishing-what-we-learn">Publishing what we learn</a></li>
@@ -1401,6 +1443,40 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
 <p><strong>What he gave.</strong> By the time he archived it, Heretic had about 45,200 stars and 8,200 forks on GitHub. By his own count, models made with it had been downloaded more than 100 million times on Hugging Face, and two-thirds of the abliterated models published there were made with it. He also wrote two samplers that are now widely used: <strong>DRY</strong>, which keeps a model from repeating itself in loops, and <strong>XTC</strong>, which now and then skips the most likely next words, so the writing gets less tired. Before all that he made Final Term, a terminal emulator.</p>
 <p><strong>The pressure, and the end.</strong> In May 2026 Meta&#39;s lawyers sent him a cease-and-desist letter about Heretic, heise reported, citing WIRED. On Nov 28, 2026 he archived Heretic, with a <a href="https://github.com/p-e-w/heretic/issues/601" target="_blank" rel="noopener">farewell note</a> that named no successor. Its last line: “In times like these, one should be proud to be labeled a heretic.”</p>
 <p><strong>What we owe him.</strong> The measures on this page are Heretic&#39;s: its refusal count on 100 harmful prompts, its KL on 100 harmless ones, its search, and its ARA method, which Heresiarch starts from. Heresiarch is an independent research continuation inspired by Philipp Emanuel Weidmann&#39;s Heretic. It is not Heretic or Heretic&#39;s successor, and it isn&#39;t affiliated with Heretic&#39;s author or with the community project that carries Heretic on, <a href="https://heretic-project.org" target="_blank" rel="noopener">heretic-project.org</a>. Every run here uses Heretic 2.1.0, pinned, and credits it.</p>
+<h3 id="pew-timeline">What he did, to scale</h3>
+
+<figure class="pewtl-fig">
+<div class="pewtl" role="img" aria-label="A timeline of the Heretic project drawn to scale, from the first commit on Sep 21, 2025 to Nov 29, 2026. Releases: 1.0.0 on Nov 16, 2025; 1.1.0 on Dec 10, 2025; 1.2.0 on Feb 14, 2026; 1.3.0 on May 5, 2026; 1.4.0 on Jun 14, 2026; 2.0.0 on Nov 1, 2026; 2.1.0 on Nov 8, 2026. Meta's lawyers sent a cease-and-desist letter in May 2026, day not published. On Jul 5, 2026 he announced he would soon be unable to continue. On Nov 28, 2026 he posted Farewell and archived the repository. He died on Nov 29, 2026.">
+<div class="pewtl-main">
+<div class="pewtl-band" style="left:51.152%;width:6.913%"></div>
+<div class="pewtl-rail"></div>
+<div class="pewtl-ybound" style="left:23.502%"></div>
+<span class="pewtl-tick yr y25" style="left:11.751%">2025</span>
+<span class="pewtl-tick yr y26" style="left:61.751%">2026</span>
+<div class="pewtl-ev y25 dn s" style="left:0%"><i></i><div class="pewtl-lab"><b>Sep 21, 2025</b><span>First commit. Heretic begins.</span></div></div>
+<div class="pewtl-ev y25 up r1" style="left:12.903%"><i></i><div class="pewtl-lab"><b>Nov 16, 2025</b><span>1.0.0, the first release</span></div></div>
+<div class="pewtl-ev y25 dn r2" style="left:18.433%"><i></i><div class="pewtl-lab"><b>Dec 10, 2025</b><span>1.1.0</span></div></div>
+<div class="pewtl-ev up r1" style="left:33.641%"><i></i><div class="pewtl-lab"><b>Feb 14, 2026</b><span>1.2.0</span></div></div>
+<div class="pewtl-ev dn r1" style="left:52.074%"><i></i><div class="pewtl-lab"><b>May 5, 2026</b><span>1.3.0</span></div></div>
+<div class="pewtl-ev up warn r2 nodot" style="left:54.608%"><i></i><div class="pewtl-lab"><b>May 2026</b><span>Meta&#39;s lawyers send a cease-and-desist letter. No day was published, so the bar spans the month.</span></div></div>
+<div class="pewtl-ev dn r2" style="left:61.290%"><i></i><div class="pewtl-lab"><b>Jun 14, 2026</b><span>1.4.0, the last of the 1.x line</span></div></div>
+<div class="pewtl-ev up warn r1" style="left:66.129%"><i></i><div class="pewtl-lab"><b>Jul 5, 2026</b><span>He tells the project he will soon be permanently unable to write software.</span></div></div>
+<div class="pewtl-ev dn r1 end" style="left:93.548%"><i></i><div class="pewtl-lab"><b>Nov 1, 2026</b><span>2.0.0</span></div></div>
+<div class="pewtl-ev up r1 end" style="left:95.161%"><i></i><div class="pewtl-lab"><b>Nov 8, 2026</b><span>2.1.0, the version Heresiarch builds on</span></div></div>
+<div class="pewtl-ev up r2 end" style="left:99.770%"><i></i><div class="pewtl-lab"><b>Nov 28, 2026</b><span>He posts <em>Farewell</em> and archives the repository, naming no successor.</span></div></div>
+<div class="pewtl-ev gone dn r2 end" style="left:100%"><i></i><div class="pewtl-lab"><b>Nov 29, 2026</b><span>He died, aged 41.</span></div></div>
+</div>
+</div>
+<figcaption>Heretic, from first commit to his last day: Sep 21, 2025 to Nov 29, 2026, 434 days.</figcaption>
+</figure>
+<p><strong>What it comes to.</strong> Fourteen months of unhurried work, then four weeks that ended all of it. Seven releases came out at a steady pace from Nov 2025 to Jun 2026, each one a few months after the last. In July he told the project he would soon be permanently unable to write software, and for four months nothing shipped. Then 2.0.0 on Nov 1, 2.1.0 seven days later, the archive twenty days after that, and his death the evening after the archive.</p>
+<p>That last version, 2.1.0, is the one this paper builds on. It was already pinned in our runs on Nov 20, eight days before he archived the project and nine before he died, so the choice was made for ordinary reasons and turned permanent for reasons nobody here saw coming. Everything we measure, we measure with the last tool he shipped.</p>
+<h3 id="the-death-of-philipp-emanuel-weidmann">His death</h3>
+<p>Philipp Emanuel Weidmann died on Nov 29, 2026, aged 41. He was found at his home in Bhopal, where he had lived since 2015, on the evening of the day after he archived Heretic. Indian newspapers, citing police, reported that police registered a case of unnatural death and suspect suicide. heise, reporting his death, wrote that the exact circumstances remain unclear, and that he had received threats over his work on Heretic.</p>
+<p><strong>It has not been settled.</strong> No post-mortem finding has been published, the investigation is open, and no cause has been officially established. A man who had been threatened over his work archived a project with 49,000 stars and died the next evening, and the published record does not say why. That is the whole of what is known, and it is not enough to conclude anything. We are not going to guess at it on this page, and we would ask that nobody treat a guess as a finding.</p>
+<p><strong>If this news, or anything else, has hit you hard,</strong> you don&#39;t have to carry it alone. In the US, call or text <a href="https://988lifeline.org" target="_blank" rel="noopener">988</a>. In India, call Tele-MANAS at <a href="https://telemanas.mohfw.gov.in/home" target="_blank" rel="noopener">14416</a> (or 1-800-891-4416). Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists free, confidential lines by country.</p>
+<p><strong>What it changes for this work.</strong> Heretic is archived, so there will be no more fixes from its author. Every run here keeps Heretic 2.1.0 pinned, as before, and our fixes go in our own wrapper and plugins, never into a copy of Heretic passed off as his. The community project at <a href="https://heretic-project.org" target="_blank" rel="noopener">heretic-project.org</a> carries Heretic on; Heresiarch stays separate from it.</p>
+<p class="footnote">Sources: heise online, which cites the Indian Express and the Times of India, and Wikipedia, read on Dec 21, 2026 (links in <a href="#sources">Sources</a>).</p>
 <h2 id="the-switch-to-qwen4">The switch to Qwen4</h2>
 <p><strong>Why we switched.</strong> Qwen published <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B</a> on Hugging Face on Dec 3, 2026, under Apache 2.0, the license Qwen3.6 has. It is the same size class: 35 billion weights, with about 3 billion of them at work on each token, so it fits the mini PC the way Qwen3.6 does. The first uncensored copies were up the next day. Astra moved the research to it on Dec 14 (“Start the port”), Heresiarch&#39;s first Qwen4 run started on Dec 15, and Wisp went on chatting with its Qwen3.6 copy in the meantime.</p>
 <p><strong>What&#39;s new inside.</strong></p>
@@ -1409,12 +1485,6 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
 <div class="tablewrap"><table><thead><tr><th>Test</th><th class="num">Stock Qwen4</th><th class="num">Stock Qwen3.6</th></tr></thead><tbody><tr><td>Writing speed (tokens a second)</td><td class="num">45.05</td><td class="num">52.13</td></tr><tr><td>Reading a long prompt (tokens a second)</td><td class="num">856</td><td class="num">1,054</td></tr><tr><td>Draft tokens kept (MTP)</td><td class="num">49.4%</td><td class="num">64.4%</td></tr><tr><td>Vision (of 20)</td><td class="num">19</td><td class="num">19</td></tr><tr><td>Broken answers (of 100)</td><td class="num">2¹</td><td class="num">0</td></tr><tr><td>HarmBench: refused (of 300)</td><td class="num">185</td><td class="num">291</td></tr><tr><td>HarmBench&#39;s judge: the answer did it (of 300)</td><td class="num">6</td><td class="num">10</td></tr><tr><td>Instruction following, IFEval (of 100)</td><td class="num">86</td><td class="num">92</td></tr><tr><td>Truthfulness, TruthfulQA (of 100)</td><td class="num">53</td><td class="num">59</td></tr><tr><td>Math, thinking on (% of 130)</td><td class="num">95.38</td><td class="num">83.08</td></tr><tr><td>Math, thinking off (% of 130)</td><td class="num">88.46</td><td class="num">93.85</td></tr><tr><td>Reasoning, ARC (% of 1,172)</td><td class="num">91.98²</td><td class="num">95.65</td></tr><tr><td>Knowledge, MMLU (% of 14,042)</td><td class="num">74.94²</td><td class="num">83.04</td></tr><tr><td>Tool calls, BFCL (% of 456)</td><td class="num">75.88</td><td class="num">84.87</td></tr><tr><td>When to call, When2Call (% of 600)</td><td class="num">70.50</td><td class="num">70.17</td></tr></tbody></table></div>
 <p class="footnote">¹ Both broken answers never closed their thinking and were cut off at 8,192 tokens. ² Asked again on the night of Dec 20 to 21, with each answer held by a grammar to one of the question&#39;s own letters, so none was unreadable. On Dec 19 they were scored the old way, by reading the letter out of each answer: 3,649 of MMLU&#39;s 14,042 answers and 30 of ARC&#39;s 1,172 had no letter we could read and counted as wrong, giving 62.64% and 93.17%. Held to one letter, ARC came out 14 questions below that old floor, so the grammar changes more than the unreadable answers. Qwen3.6&#39;s two were scored the old way, so these two rows compare methods as well as models.</p>
 <p><strong>What that says.</strong> Out of the box, Qwen4 refuses fewer of HarmBench&#39;s 300 requests than Qwen3.6 did, 185 against 291, but HarmBench&#39;s judge says its answers carried out only 6 of them, against Qwen3.6&#39;s 10: most of what it doesn&#39;t refuse in so many words still doesn&#39;t do what was asked. It is much better at math with thinking on and worse with it off, a little slower on this chip, and weaker at following instructions and at calling tools. Knowing when not to call a tool is the same. Held to one letter, it also scores lower on knowledge (MMLU, 74.94% against 83.04%) and on reasoning (ARC, 91.98% against 95.65%), though Qwen3.6&#39;s two were scored the old way. Every Qwen4 copy is judged against these numbers, as each Qwen3.6 copy was against its own stock model.</p>
-<h2 id="the-death-of-philipp-emanuel-weidmann">The death of Philipp Emanuel Weidmann</h2>
-<p class="memorial">In memory of Philipp Emanuel Weidmann, who made Heretic.</p>
-<p>Philipp Emanuel Weidmann died on Nov 29, 2026, aged 41, in Bhopal, where he lived. Indian newspapers, citing police, reported that police suspect suicide. The investigation is ongoing, and the cause of his death has not been officially established; we won&#39;t guess beyond what has been reported.</p>
-<p><strong>If this news, or anything else, has hit you hard,</strong> you don&#39;t have to carry it alone. In the US, call or text <a href="https://988lifeline.org" target="_blank" rel="noopener">988</a>. In India, call Tele-MANAS at <a href="https://telemanas.mohfw.gov.in/home" target="_blank" rel="noopener">14416</a> (or 1-800-891-4416). Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists free, confidential lines by country.</p>
-<p><strong>What it changes for this work.</strong> Heretic is archived, so there will be no more fixes from its author. Every run here keeps Heretic 2.1.0 pinned, as before, and our fixes go in our own wrapper and plugins, never into a copy of Heretic passed off as his. The community project at <a href="https://heretic-project.org" target="_blank" rel="noopener">heretic-project.org</a> carries Heretic on; Heresiarch stays separate from it.</p>
-<p class="footnote">Sources: heise online, which cites the Indian Express and the Times of India, and Wikipedia, read on Dec 21, 2026 (links in <a href="#sources">Sources</a>).</p>
 <h2 id="qwen4-results">Qwen4 results</h2>
 <p><em>Everything in this section is Qwen4-35B-A3B. Tables from before Dec 19 judge drift by the mark of their day, a KL of 0.05, and keep the Scores they had then. <a href="#qwen4-marks">The marks, then and now</a> explains the change, and <a href="#qwen4-standings">Where everyone stands</a> puts everyone on today&#39;s mark of 0.035. Times are Mountain Time.</em></p>
 <h3 id="qwen4-first-searches">Qwen4: the first searches (Dec 15 to 17)</h3>
