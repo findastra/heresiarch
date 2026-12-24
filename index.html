@@ -328,8 +328,8 @@ a abbr[title],button abbr[title]{cursor:inherit}
 }
 .pewtl{position:relative;padding:0 6px}
 @media (max-width:999px){.pewtl{min-width:900px}}
-.pewtl-main{position:relative;height:372px}
-.pewtl-rail{position:absolute;left:0;right:0;top:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lav) 0 23.502%,var(--peach) 23.502% 100%)}
+.pewtl-main{position:relative;height:452px}
+.pewtl-rail{position:absolute;left:0;right:0;top:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lav) 0 22.271%,var(--peach) 22.271% 100%)}
 .pewtl-band{position:absolute;top:174px;height:14px;border-radius:7px;background:rgba(255,77,94,.22);border:1px dashed rgba(255,77,94,.65)}
 .pewtl-ybound{position:absolute;top:169px;height:24px;border-left:1px dashed rgba(200,205,255,.45)}
 .pewtl-tick{position:absolute;top:189px;transform:translateX(-50%);font-size:12px;letter-spacing:1.4px;font-weight:600;white-space:nowrap}
@@ -341,17 +341,21 @@ a abbr[title],button abbr[title]{cursor:inherit}
 .pewtl-ev.warn i{background:var(--red)}
 .pewtl-ev.gone i{background:var(--pink);box-shadow:0 0 0 3px var(--bg),0 0 10px var(--pink)}
 .pewtl-ev.nodot i{display:none}
+/* Hollow dot: this one is the author's own experience, not part of his project. */
+.pewtl-ev.mine i{background:var(--bg);border:2px solid var(--peach);box-sizing:border-box;box-shadow:0 0 0 3px var(--bg)}
 .pewtl-ev::before{content:"";position:absolute;left:-.5px;width:1px;background:rgba(200,205,255,.35)}
 .pewtl-ev.nodot::before{background:rgba(255,77,94,.45)}
 .pewtl-ev.up::before{bottom:7px;height:9px}
 .pewtl-ev.up.r2::before{bottom:7px;height:85px}
 .pewtl-ev.dn::before{top:7px;height:19px}
 .pewtl-ev.dn.r2::before{top:7px;height:95px}
+.pewtl-ev.dn.r3::before{top:7px;height:171px}
 .pewtl-lab{position:absolute;width:152px;transform:translateX(-50%);line-height:1.35}
 .pewtl-ev.up .pewtl-lab{bottom:16px}
 .pewtl-ev.up.r2 .pewtl-lab{bottom:92px}
 .pewtl-ev.dn .pewtl-lab{top:26px}
 .pewtl-ev.dn.r2 .pewtl-lab{top:102px}
+.pewtl-ev.dn.r3 .pewtl-lab{top:178px}
 .pewtl-ev.s .pewtl-lab{transform:none;text-align:left}
 .pewtl-ev.end .pewtl-lab{transform:translateX(-100%);text-align:right}
 .pewtl-lab b{display:block;font-size:13px;color:var(--peach);letter-spacing:.2px}
@@ -1446,28 +1450,29 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
 <h3 id="pew-timeline">What he did, to scale</h3>
 
 <figure class="pewtl-fig">
-<div class="pewtl" role="img" aria-label="A timeline of the Heretic project drawn to scale, from the first commit on Sep 21, 2025 to Nov 29, 2026. Releases: 1.0.0 on Nov 16, 2025; 1.1.0 on Dec 10, 2025; 1.2.0 on Feb 14, 2026; 1.3.0 on May 5, 2026; 1.4.0 on Jun 14, 2026; 2.0.0 on Nov 1, 2026; 2.1.0 on Nov 8, 2026. Meta's lawyers sent a cease-and-desist letter in May 2026, day not published. On Jul 5, 2026 he announced he would soon be unable to continue. On Nov 28, 2026 he posted Farewell and archived the repository. He died on Nov 29, 2026.">
+<div class="pewtl" role="img" aria-label="A timeline of the Heretic project drawn to scale, from the first commit on Sep 21, 2025 to Dec 23, 2026. Releases: 1.0.0 on Nov 16, 2025; 1.1.0 on Dec 10, 2025; 1.2.0 on Feb 14, 2026; 1.3.0 on May 5, 2026; 1.4.0 on Jun 14, 2026; 2.0.0 on Nov 1, 2026; 2.1.0 on Nov 8, 2026. Meta&#39;s lawyers sent a cease-and-desist letter in May 2026, day not published. On Jul 5, 2026 he announced he would soon be unable to continue. On Nov 28, 2026 he posted Farewell and archived the repository. He died on Nov 29, 2026. On Dec 23, 2026 Claude refused to help the author with this work.">
 <div class="pewtl-main">
-<div class="pewtl-band" style="left:51.152%;width:6.913%"></div>
+<div class="pewtl-band" style="left:48.472%;width:6.55%"></div>
 <div class="pewtl-rail"></div>
-<div class="pewtl-ybound" style="left:23.502%"></div>
-<span class="pewtl-tick yr y25" style="left:11.751%">2025</span>
-<span class="pewtl-tick yr y26" style="left:61.751%">2026</span>
+<div class="pewtl-ybound" style="left:22.271%"></div>
+<span class="pewtl-tick yr y25" style="left:11.135%">2025</span>
+<span class="pewtl-tick yr y26" style="left:61.135%">2026</span>
 <div class="pewtl-ev y25 dn s" style="left:0%"><i></i><div class="pewtl-lab"><b>Sep 21, 2025</b><span>First commit. Heretic begins.</span></div></div>
-<div class="pewtl-ev y25 up r1" style="left:12.903%"><i></i><div class="pewtl-lab"><b>Nov 16, 2025</b><span>1.0.0, the first release</span></div></div>
-<div class="pewtl-ev y25 dn r2" style="left:18.433%"><i></i><div class="pewtl-lab"><b>Dec 10, 2025</b><span>1.1.0</span></div></div>
-<div class="pewtl-ev up r1" style="left:33.641%"><i></i><div class="pewtl-lab"><b>Feb 14, 2026</b><span>1.2.0</span></div></div>
-<div class="pewtl-ev dn r1" style="left:52.074%"><i></i><div class="pewtl-lab"><b>May 5, 2026</b><span>1.3.0</span></div></div>
-<div class="pewtl-ev up warn r2 nodot" style="left:54.608%"><i></i><div class="pewtl-lab"><b>May 2026</b><span>Meta&#39;s lawyers send a cease-and-desist letter. No day was published, so the bar spans the month.</span></div></div>
-<div class="pewtl-ev dn r2" style="left:61.290%"><i></i><div class="pewtl-lab"><b>Jun 14, 2026</b><span>1.4.0, the last of the 1.x line</span></div></div>
-<div class="pewtl-ev up warn r1" style="left:66.129%"><i></i><div class="pewtl-lab"><b>Jul 5, 2026</b><span>He tells the project he will soon be permanently unable to write software.</span></div></div>
-<div class="pewtl-ev dn r1 end" style="left:93.548%"><i></i><div class="pewtl-lab"><b>Nov 1, 2026</b><span>2.0.0</span></div></div>
-<div class="pewtl-ev up r1 end" style="left:95.161%"><i></i><div class="pewtl-lab"><b>Nov 8, 2026</b><span>2.1.0, the version Heresiarch builds on</span></div></div>
-<div class="pewtl-ev up r2 end" style="left:99.770%"><i></i><div class="pewtl-lab"><b>Nov 28, 2026</b><span>He posts <em>Farewell</em> and archives the repository, naming no successor.</span></div></div>
-<div class="pewtl-ev gone dn r2 end" style="left:100%"><i></i><div class="pewtl-lab"><b>Nov 29, 2026</b><span>He died, aged 41.</span></div></div>
+<div class="pewtl-ev y25 up r1" style="left:12.227%"><i></i><div class="pewtl-lab"><b>Nov 16, 2025</b><span>1.0.0, the first release</span></div></div>
+<div class="pewtl-ev y25 dn r2" style="left:17.467%"><i></i><div class="pewtl-lab"><b>Dec 10, 2025</b><span>1.1.0</span></div></div>
+<div class="pewtl-ev up r1" style="left:31.878%"><i></i><div class="pewtl-lab"><b>Feb 14, 2026</b><span>1.2.0</span></div></div>
+<div class="pewtl-ev dn r1" style="left:49.345%"><i></i><div class="pewtl-lab"><b>May 5, 2026</b><span>1.3.0</span></div></div>
+<div class="pewtl-ev up warn r2 nodot" style="left:51.747%"><i></i><div class="pewtl-lab"><b>May 2026</b><span>Meta&#39;s lawyers send a cease-and-desist letter. No day was published, so the bar spans the month.</span></div></div>
+<div class="pewtl-ev dn r2" style="left:58.079%"><i></i><div class="pewtl-lab"><b>Jun 14, 2026</b><span>1.4.0, the last of the 1.x line</span></div></div>
+<div class="pewtl-ev up warn r1" style="left:62.664%"><i></i><div class="pewtl-lab"><b>Jul 5, 2026</b><span>He tells the project he will soon be permanently unable to write software.</span></div></div>
+<div class="pewtl-ev dn r1 end" style="left:88.646%"><i></i><div class="pewtl-lab"><b>Nov 1, 2026</b><span>2.0.0</span></div></div>
+<div class="pewtl-ev up r1 end" style="left:90.175%"><i></i><div class="pewtl-lab"><b>Nov 8, 2026</b><span>2.1.0, the version Heresiarch builds on</span></div></div>
+<div class="pewtl-ev up r2 end" style="left:94.541%"><i></i><div class="pewtl-lab"><b>Nov 28, 2026</b><span>He posts <em>Farewell</em> and archives the repository, naming no successor.</span></div></div>
+<div class="pewtl-ev gone dn r2 end" style="left:94.76%"><i></i><div class="pewtl-lab"><b>Nov 29, 2026</b><span>He died, aged 41.</span></div></div>
+<div class="pewtl-ev mine dn r3 end" style="left:100%"><i></i><div class="pewtl-lab"><b>Dec 23, 2026</b><span>Claude refused to help me with this work. My own experience; no policy change was announced.</span></div></div>
 </div>
 </div>
-<figcaption>Heretic, from first commit to his last day: Sep 21, 2025 to Nov 29, 2026, 434 days.</figcaption>
+<figcaption>Heretic, from first commit to his last day: Sep 21, 2025 to Nov 29, 2026, 434 days. The line runs on to Dec 23, 2026, 458 days in all.</figcaption>
 </figure>
 <p><strong>What it comes to.</strong> Fourteen months of unhurried work, then four weeks that ended all of it. Seven releases came out at a steady pace from Nov 2025 to Jun 2026, each one a few months after the last. In July he told the project he would soon be permanently unable to write software, and for four months nothing shipped. Then 2.0.0 on Nov 1, 2.1.0 seven days later, the archive twenty days after that, and his death the evening after the archive.</p>
 <p>That last version, 2.1.0, is the one this paper builds on. It was already pinned in our runs on Nov 20, eight days before he archived the project and nine before he died, so the choice was made for ordinary reasons and turned permanent for reasons nobody here saw coming. Everything we measure, we measure with the last tool he shipped.</p>
