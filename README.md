@@ -27,6 +27,11 @@ it.
 
 Below the charts, a flow chart shows how Astra Wisp, its mind Wisp and Iris fit together.
 
+The page also covers the harness we're making for Wisp (**A harness for abliterated models**, Dec 26). An
+abliterated model has lost most of its refusals, so the defense we can count on has to live in the program around
+it. The section gives the Abliterated Model Survival Kit's six checkpoints, AgentDojo counts for Wisp and two stock
+models, and the research behind it: https://findastra.github.io/heresiarch/#harness
+
 The paper's old address, `abliteration-deep-dive-20261121.html`, now opens this same page, at the same section
 when the link names one (`#sources` and the rest).
 
