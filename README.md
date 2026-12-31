@@ -3,7 +3,7 @@
 *By Astra.*
 
 **Abliteration in 3D**, Heresiarch's documentation: how we abliterate our own AI models, in one page: the deep dive,
-with nine charts you can turn right after its Summary.
+with ten charts you can turn right after its Summary.
 
 **Open it:** https://findastra.github.io/heresiarch/
 
@@ -24,6 +24,8 @@ it.
 7. Heretic's search
 8. Models compared
 9. Running it on AMD: ROCm, the missing kernels, and why the fastest experts code matters
+10. Our Qwen4: turn our best edit up and watch it land inside both marks, on our highest Score (Dec 31),
+    https://findastra.github.io/heresiarch/#our-qwen4
 
 Below the charts, a flow chart shows how Astra Wisp, its mind Wisp and Iris fit together.
 
