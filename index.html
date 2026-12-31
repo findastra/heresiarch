@@ -3379,5 +3379,26 @@ const TrialCharts = (() => {
   else look();
 })();
 </script>
+<script>
+// A link straight to a section jumps before the fonts are in. They change the page's height, so the section can end up
+// far from the top: go to it once more when everything is there, unless the reader has moved by then. Not after a
+// reload or "back": there the browser returns to where the reader was.
+(() => {
+  const name = location.hash.slice(1), came = performance.getEntriesByType('navigation')[0];
+  if (!name || name === 'poster' || (came && came.type !== 'navigate')) return;
+  let moved = false;
+  for (const what of ['wheel', 'touchmove', 'pointerdown', 'keydown']) {
+    addEventListener(what, () => { moved = true; }, { once: true, passive: true, capture: true });
+  }
+  const again = () => {
+    const place = document.getElementById(name);
+    if (place && !moved && location.hash === '#' + name) place.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  const loaded = new Promise(done => {
+    if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+  });
+  loaded.then(() => document.fonts && document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(again)));
+})();
+</script>
 </body>
 </html>
