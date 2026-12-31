@@ -59,8 +59,8 @@ license), loaded from cdnjs with jsDelivr and unpkg as backups. The type is Bric
 IBM Plex Mono from Google Fonts (SIL Open Font License).
 
 The visits in the header are counted by [Abacus](https://abacus.jasoncameron.dev), a free counting service, since
-December 31, 2026, without cookies. A browser counts again after 30 quiet minutes; copies of the page anywhere else
-only read the number.
+December 31, 2026, without cookies. A look within 30 minutes of the one before isn't a new visit, and copies of the page
+anywhere else only read the number.
 
 It started as the companion to Astra's write-up on making Wisp, the abliterated mind of Astra Wisp, a pet in
 Astra's PetOS; the write-up now lives on the same page.

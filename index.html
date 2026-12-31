@@ -404,7 +404,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
 <div class="page">
   <div class="topbar">
     <span class="eyebrow">Astra's PetOS · Astra Wisp<span id="visits" hidden> · <span class="k-yellow"
-      title="Counted since December 31, 2026, without cookies"></span></span></span>
+      title="Counted since December 31, 2026, by Abacus, a free counting service. No cookies."></span></span></span>
     <nav class="pagenav" aria-label="Sections">
       <a class="btn" href="#top">The paper</a>
       <a class="btn" href="#charts">Abliteration in 3D</a>
@@ -3267,26 +3267,31 @@ const TrialCharts = (() => {
 </script>
 <script>
 // Visits to this page: one number, kept by Abacus (https://abacus.jasoncameron.dev), a free counting service. No
-// cookies. A browser counts again after 30 quiet minutes. Working copies and test browsers only read the number, and
-// when the service doesn't answer, the header stays as it was.
+// cookies: the browser itself keeps the time of its last look, and a look within 30 minutes of the one before isn't a
+// new visit. Copies of the page elsewhere, and browsers that say a program steers them, only read the number. Without
+// an answer, the header stays as it was.
 (() => {
-  const KEY = 'heresiarch-last-look', now = Date.now();
-  let last = 0;
-  try {
-    last = Number(localStorage.getItem(KEY)) || 0;
-    localStorage.setItem(KEY, now);
-  } catch { /* without storage, every look counts */ }
-  const away = Math.abs(now - last) > 30 * 60 * 1000;
-  const isNew = location.hostname === 'findastra.github.io' && !navigator.webdriver && away;
-  fetch(`https://abacus.jasoncameron.dev/${isNew ? 'hit' : 'get'}/findastra/heresiarch`)
-    .then(answer => (answer.status === 404 ? { value: 0 } : answer.json()))
-    .then(({ value }) => {
-      if (!Number.isSafeInteger(value)) return;
-      const box = document.getElementById('visits');
-      box.lastElementChild.textContent = `${value.toLocaleString('en-US')} visit${value === 1 ? '' : 's'}`;
-      box.hidden = false;
-    })
-    .catch(() => {});
+  const KEY = 'heresiarch-last-look', live = location.href.startsWith('https://findastra.github.io/heresiarch/');
+  function look() {
+    const now = Date.now();
+    let last = 0;
+    try { last = Number(localStorage.getItem(KEY)) || 0; } catch { /* without storage, every look counts */ }
+    const isNew = live && !navigator.webdriver && Math.abs(now - last) > 30 * 60 * 1000;
+    fetch(`https://abacus.jasoncameron.dev/${isNew ? 'hit' : 'get'}/findastra/heresiarch`,
+      { cache: 'no-store', referrerPolicy: 'no-referrer' })
+      .then(answer => (answer.ok ? answer.json() : Promise.reject(answer.status)))
+      .then(({ value }) => {
+        if (!Number.isSafeInteger(value) || value < 0) return;
+        const box = document.getElementById('visits');
+        box.lastElementChild.textContent = `${value.toLocaleString('en-US')} visit${value === 1 ? '' : 's'}`;
+        box.hidden = false;
+        try { localStorage.setItem(KEY, now); } catch { /* as above */ }
+      })
+      .catch(() => {});
+  }
+  // A page that the browser loads in advance isn't a visit until it is shown
+  if (document.prerendering) document.addEventListener('prerenderingchange', look, { once: true });
+  else look();
 })();
 </script>
 </body>
