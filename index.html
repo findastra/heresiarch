@@ -1033,7 +1033,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
 
       <article data-panel="our-qwen4" hidden>
         <h2>Our Qwen4, inside the green box</h2>
-        <p class="summary"><b>In short:</b> on Dec 31, one small change of ours brought Qwen4 deep inside both of today's marks. It refused 1 of 100 test questions, where 5 are allowed, at a drift (KL) of 0.0109, where 0.035 is. That is a Score of 98.44%, the highest we have measured. Press Play, or drag the slider, and watch it get there.</p>
+        <p class="summary"><b>In short:</b> on Dec 31, one small change of ours brought Qwen4 deep inside both of today's marks. It refused 1 of 100 test questions, where 5 are allowed, at a drift (KL) of 0.0109, where 0.035 is. That is a Score of 98.44%, the highest we have measured.<span id="qSee"> Press Play, or drag the slider, and watch it get there.</span></p>
         <div class="plain" role="group" aria-label="Plain words key">
           <p class="plain-title">Plain words</p>
           <dl>
@@ -2133,7 +2133,8 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     const color = ok ? 'g' : score >= 90 ? 'y' : score >= 75 ? 'o' : 'r', full = ok ? 10 : Math.min(9, Math.round(score / 10));
     document.querySelectorAll('#qMeter i').forEach((el, k) => { el.className = k < full ? color : ''; });
   }
-  qSlider.addEventListener('input', () => qTell(Number(qSlider.value)));
+  let qMove = qTell; // what a move of the slider does; with 3D it also ends the tour and turns the ball's way
+  qSlider.addEventListener('input', () => qMove(Number(qSlider.value)));
   qTell(Q_REST);
 
   // Until the 3D chart runs, the stage shows the picture of chart 1; trying to turn it says why it doesn't move yet.
@@ -2148,7 +2149,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
   // Without 3D the picture of chart 1 stays; a note appears only once someone tries to turn it or pick a chart.
   function noGL(text) {
     dropWait();
-    ['qPlay', 'qViews', 'qTry'].forEach(id => document.getElementById(id).remove());
+    ['qPlay', 'qViews', 'qTry', 'qSee'].forEach(id => document.getElementById(id).remove());
     stageNote(text);
     const m = stageEl.lastElementChild;
     document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { m.hidden = false; }));
@@ -2853,7 +2854,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
         m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; to.add(m); return m;
       };
       // What a finger or the pointer hits: bigger than the dot, and not drawn
-      const touch = list => { const m = many(g, list, new THREE.SphereGeometry(0.19, 10, 8), 0xffffff, 0, 0); m.userData.items = list; return m; };
+      const touch = (list, r = 0.19) => { const m = many(g, list, new THREE.SphereGeometry(r, 10, 8), 0xffffff, 0, 0); m.userData.items = list; return m; };
       const halos = (to, list) => list.forEach(p => { const s = glowSprite(C.green, 0.85, 0.5); s.position.copy(at(p.b)); to.add(s); });
       const ball1 = r => new THREE.SphereGeometry(r, 18, 14), cone = r => new THREE.ConeGeometry(r, r * 1.9, 18);
 
@@ -2927,7 +2928,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       this.oldLbl = { text: 'our finished copy, Dec 19', local: at(QWEN.d2.b).add(new THREE.Vector3(0, 0.4, 0)), cls: 'big', color: HEX.pink };
       this.bareLbl = { text: 'the same layer, no filter', local: at(QWEN.bare.at[3]).add(new THREE.Vector3(-1.18, 0, 0.65)), cls: 'big', color: HEX.yellow };
       this.labels.push(this.stockLbl, this.boxLbl, this.rivalLbl, this.oldLbl, this.bareLbl, this.starLbl, this.say);
-      const heroHit = touch(mid), triedHit = touch(tried.all), bareHit = touch(bare.all), goldHit = touch([last]), rivalHit = touch(QWEN.copies), oldHit = touch([QWEN.d2]), stockHit = touch([{ name: 'Stock Qwen4', b: QWEN.stock }]);
+      const heroHit = touch(mid), triedHit = touch(tried.all), bareHit = touch(bare.all), goldHit = touch([last], 0.34), rivalHit = touch(QWEN.copies), oldHit = touch([QWEN.d2]), stockHit = touch([{ name: 'Stock Qwen4', b: QWEN.stock }]);
       this.last = last; this.pickables = [goldHit, heroHit, triedHit, bareHit, rivalHit, oldHit, stockHit];
       this.legend = [
         { label: 'Our highest Score', css: '#fff1a8', objects: [gold, goldHit] },
@@ -3003,8 +3004,12 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       if (current === this) flyTo(is2d ? view2d() : this.view.pos, this.view.target, dur);
     },
     // The first look starts the tour by itself; leaving the chart ends it, and the ball goes where the tour would have
-    enter() { if (this.seen) return; this.seen = true; if (!reduceMotion) this.play(); },
-    leave() { if (this.tour) this.step = Q_REST; this.u = this.step; if (this.path) { this.pose(); this.arrive(); } this.stop(); },
+    enter() {
+      if (is2d || !saved3d[this.id]) this.moved = false; // the page just set the camera to one of the places above
+      if (this.seen) return;
+      this.seen = true; if (!reduceMotion) this.play();
+    },
+    leave() { if (this.tour) this.step = Q_REST; this.u = this.step; if (this.path) { this.pose(); this.arrive(); this.pulse = 1; } this.stop(); },
     update(dt) {
       this.t += dt;
       // A phone that is turned, or a window that changes size, gets the places made for it, unless a hand moved the camera
@@ -3029,11 +3034,13 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       this.ring.material.opacity = this.pulse < 1 ? (1 - this.pulse) * 0.9 : 0;
       this.ring.quaternion.copy(camera.quaternion);
       // At the end of its path the ball goes into the star, and the star grows. The star faces you and sways a little, and
-      // it stands a bit nearer to you than its build, drawn that much smaller, so that no other build covers it.
+      // it stands a bit nearer to you than its build, drawn that much smaller, so that no other build covers it. The group
+      // is thinner while the chart folds (its scale in z), and the star has to stay in front of its build then too.
       const home = this.gold.visible ? Math.max(0, 1 - (Q_REST - this.u) * 6) : 0;
       this.ball.scale.setScalar(Math.max(0.001, 1 - home)); this.halo.material.opacity = 0.75 * (1 - home);
-      const nearer = is2d ? 0 : 0.15;
-      this.star.position.copy(this.end).lerp(camera.position, nearer); this.star.scale.setScalar((1 + 0.4 * home) * (1 - nearer)); this.shine.scale.setScalar(1.7 + 0.8 * home); this.shine.material.opacity = 0.4 + 0.25 * home;
+      const nearer = is2d ? 0 : 0.15, thin = this.group.scale.z, spot = this.star.position.copy(this.end);
+      spot.z *= thin; spot.lerp(camera.position, nearer); spot.z /= thin;
+      this.star.scale.setScalar((1 + 0.4 * home) * (1 - nearer)); this.shine.scale.setScalar(1.7 + 0.8 * home); this.shine.material.opacity = 0.4 + 0.25 * home;
       this.star.quaternion.copy(camera.quaternion); if (!reduceMotion && !is2d) this.star.rotateY(Math.sin(this.t * 1.1) * 0.45);
     },
     describe(mesh, i) {
@@ -3269,10 +3276,11 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
   });
   const qwen = charts['our-qwen4'], qPlay = document.getElementById('qPlay');
   if (reduceMotion) qPlay.textContent = 'Next strength';
-  qSlider.addEventListener('input', () => qwen.go(Number(qSlider.value)));
+  qMove = i => qwen.go(i);
   qPlay.addEventListener('click', () => qwen.play());
   document.getElementById('qFar').addEventListener('click', () => { qwen.hands = true; qwen.look(false); });
   document.getElementById('qNear').addEventListener('click', () => { qwen.hands = true; qwen.look(true); });
+  document.getElementById('resetBtn').addEventListener('click', () => { qwen.moved = false; });
   // A hand on the chart takes the camera over from the tour
   controls.addEventListener('start', () => { if (current !== qwen) return; qwen.moved = true; if (qwen.tour) { qwen.hands = true; tween = null; } });
   document.getElementById('toPfd').addEventListener('click', ev => { ev.preventDefault(); document.getElementById('pfd').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
