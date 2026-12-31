@@ -2773,7 +2773,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
   };
   const qSize = () => (stageEl.clientWidth < 520 ? 'small' : stageEl.clientWidth > 700 ? 'wide' : 'mid'), qView = near => Q_VIEWS[qSize()][near ? 'near' : 'far'];
   charts['our-qwen4'] = Object.assign(chartBase('our-qwen4', 'Builds of our Qwen4 by refusals, drift and strength of the edit. The path of trial 27 runs from stock Qwen4, on the right, into the green box on the left, where a build passes both marks. 13 builds of December 30 are in the box, and a star, our highest Score so far', qView(false)), {
-    step: Q_REST, u: Q_REST, near: false, tour: null, wait: 0, seen: false, hands: false, moved: false, pulse: 1, light: 0, t: 0,
+    step: Q_REST, u: Q_REST, told: Q_REST, near: false, tour: null, wait: 0, seen: false, hands: false, moved: false, pulse: 1, light: 0, t: 0,
     build() {
       const g = this.group;
       // Refusals on a log scale of 1 + refused, so that 0 to 5 gets as much room as 5 to 35
@@ -2890,7 +2890,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       this.guides.forEach(l => { l.off = small || near; });
       this.zTicks.forEach(l => { l.off = is2d; }); this.zName.off = is2d || (tight && near); this.zMore.off = is2d || small || near;
       if (is2d) this.say.local.set(p.x + (tight ? 1.7 : 2.4), p.y + 1.2, p.z); else this.say.local.set(p.x + 0.25, p.y + (this.step > 2 ? 1.05 : 0.62), p.z);
-      this.say.off = this.step === 0 || this.u !== this.step || !this.hero.visible;
+      this.say.off = this.step === 0 || this.told !== this.step || !this.hero.visible;
       this.boxLbl.off = !this.glass.visible;
       this.starLbl.off = !this.gold.visible || (small && !this.near);
       this.rivalLbl.off = !this.rivals.visible || !this.near || tight;
@@ -2899,7 +2899,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     },
     arrive() {
       const b = Q_STEPS[this.step], ok = qInside(b), s = this.say;
-      qTell(this.step);
+      this.told = this.step; qTell(this.step);
       s.text = this.step === 1 ? 'as its search made it: ' + b[1] + ' refused' : qTimes(b) + ' times: ' + b[1] + ' refused, KL ' + b[2].toFixed(4);
       s.color = ok ? HEX.green : HEX.yellow;
       if (s.el) { s.el.textContent = s.text; s.el.style.color = s.color; }
@@ -2938,7 +2938,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       if (this.u !== this.step) {
         const gap = this.step - this.u;
         this.u = reduceMotion || Math.abs(gap) < 0.01 ? this.step : this.u + gap * (1 - Math.exp(-dt * 4));
-        this.pose(); if (this.u === this.step) this.arrive();
+        this.pose(); if (this.told !== this.step && Math.abs(this.step - this.u) < 0.15) this.arrive();
       } else if (this.tour && (this.wait -= dt) <= 0) {
         if (!this.tour.length) this.stop();
         else {
