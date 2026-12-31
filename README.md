@@ -58,5 +58,10 @@ One page, `index.html`, with no build step. The charts are drawn with [three.js]
 license), loaded from cdnjs with jsDelivr and unpkg as backups. The type is Bricolage Grotesque, IBM Plex Sans and
 IBM Plex Mono from Google Fonts (SIL Open Font License).
 
+The visits in the header are counted by [Abacus](https://abacus.jasoncameron.dev), a free counting service, since
+December 31, 2026. It sees what every website sees of a visitor, the IP address and the browser's name; no cookies are
+used. A look within 30 minutes of the one before isn't a new visit (a browser that keeps nothing counts every look),
+and copies of the page anywhere else only read the number.
+
 It started as the companion to Astra's write-up on making Wisp, the abliterated mind of Astra Wisp, a pet in
 Astra's PetOS; the write-up now lives on the same page.

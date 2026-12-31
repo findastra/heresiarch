@@ -403,7 +403,8 @@ a abbr[title],button abbr[title]{cursor:inherit}
 <body>
 <div class="page">
   <div class="topbar">
-    <span class="eyebrow">Astra's PetOS · Astra Wisp</span>
+    <span class="eyebrow">Astra's PetOS · Astra Wisp<span id="visits" hidden> ·&nbsp;<span class="k-yellow"
+      title="Counted since December 31, 2026, by Abacus, a free service that sees your IP address, as every website does. No cookies."></span></span></span>
     <nav class="pagenav" aria-label="Sections">
       <a class="btn" href="#top">The paper</a>
       <a class="btn" href="#charts">Abliteration in 3D</a>
@@ -450,7 +451,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
     <div class="paper-text paper-start">
       <header id="top">
         <h1>Abliteration Deep Dive: How We Abliterate Our Models</h1>
-        <p class="byline"><time datetime="2026-11-19">Nov 19, 2026</time> · updated <time datetime="2026-12-30">Dec 30, 2026</time> · By Astra.</p>
+        <p class="byline"><time datetime="2026-11-19">Nov 19, 2026</time> · updated <time datetime="2026-12-31">Dec 31, 2026</time> · By Astra.</p>
         <p class="note">Astra is building Wisp, the model behind Astra Wisp, her AI helper: Qwen3.6 on her own mini PC with its refusals removed, because a stock model refuses ordinary work, like security checks on her own machines. Since Dec 15 the research has moved to Qwen4, with Heresiarch, our own method built on Heretic.</p>
       </header>
 <h2 id="summary">Summary</h2>
@@ -3262,6 +3263,37 @@ const TrialCharts = (() => {
   });
   scan(document.body);
   watch.observe(document.body, OPTIONS);
+})();
+</script>
+<script>
+// Visits to this page: one number, kept by Abacus (https://abacus.jasoncameron.dev), a free counting service. No
+// cookies: the browser itself keeps the time of its last look, and a look within 30 minutes of the one before isn't a
+// new visit. Copies of the page elsewhere, and browsers that say a program steers them, only read the number. Without
+// an answer, the header stays as it was.
+(() => {
+  const KEY = 'heresiarch-last-look';
+  const live = !navigator.webdriver && location.origin === 'https://findastra.github.io'
+    && /^\/heresiarch\/(index\.html)?$/.test(location.pathname);
+  function look() {
+    const now = Date.now();
+    let last = 0;
+    try { last = Number(localStorage.getItem(KEY)) || 0; } catch { /* without storage, every look counts */ }
+    const isNew = live && Math.abs(now - last) > 30 * 60 * 1000;
+    fetch(`https://abacus.jasoncameron.dev/${isNew ? 'hit' : 'get'}/findastra/heresiarch`,
+      { cache: 'no-store', referrerPolicy: 'no-referrer' })
+      .then(answer => (answer.ok ? answer.json() : Promise.reject(answer.status)))
+      .then(({ value }) => {
+        if (!Number.isSafeInteger(value) || value < 0) return;
+        const box = document.getElementById('visits');
+        box.lastElementChild.textContent = `${value.toLocaleString('en-US')}\u00a0visit${value === 1 ? '' : 's'}`;
+        box.hidden = false;
+        if (live) try { localStorage.setItem(KEY, now); } catch { /* as above */ }
+      })
+      .catch(() => {});
+  }
+  // A page that the browser loads in advance isn't a visit until it is shown
+  if (document.prerendering) document.addEventListener('prerenderingchange', look, { once: true });
+  else look();
 })();
 </script>
 </body>
