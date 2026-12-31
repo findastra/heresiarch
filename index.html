@@ -2928,9 +2928,9 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       document.getElementById('qNear').setAttribute('aria-pressed', String(near));
       if (current === this) flyTo(is2d ? view2d() : this.view.pos, this.view.target, dur);
     },
-    // The first look starts the tour by itself; leaving the chart ends it
+    // The first look starts the tour by itself; leaving the chart ends it, and the ball goes where the tour would have
     enter() { if (this.seen) return; this.seen = true; if (!reduceMotion) this.play(); },
-    leave() { this.stop(); this.u = this.step; if (this.path) { this.pose(); this.arrive(); } },
+    leave() { if (this.tour) { this.stop(); this.step = Q_REST; } this.u = this.step; if (this.path) { this.pose(); this.arrive(); } },
     update(dt) {
       this.t += dt;
       // A phone that is turned, or a window that changes size, gets the places made for it, unless a hand moved the camera
@@ -3079,8 +3079,9 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     tipEl.hidden = true;
   }
   renderer.domElement.addEventListener('pointermove', ev => { pending = ev; });
-  renderer.domElement.addEventListener('pointerleave', ev => { pending = null; if (ev.pointerType === 'mouse') tipEl.hidden = true; });
-  renderer.domElement.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') pick(ev); });
+  let downAt = [0, 0]; // a tapped dot keeps its note when the finger lifts; a drag leaves none
+  renderer.domElement.addEventListener('pointerleave', ev => { pending = null; if (ev.pointerType === 'mouse' || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 10) tipEl.hidden = true; });
+  renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; if (ev.pointerType !== 'mouse') pick(ev); });
 
   // Resize and loop
   // Narrow stages (phones) see less from side to side, so the view widens until it shows as much across as a stage
