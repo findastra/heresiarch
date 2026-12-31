@@ -1061,7 +1061,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
         </div>
         <p><b class="k-star">The star</b> changes a single table of weights, in one of Qwen4's 40 layers. It began as an edit of 13 layers, trial 17. We built that one 24 times with layers left out, and layer 24 turned out to do nearly all the work. All by itself, turned up, it refused 3 at a KL of 0.0235.</p>
         <p>Then we put <b class="k-filter">a filter</b> in front of it. A chemical engineer would reach for a membrane: let through what you want to catch, hold back the rest. For the same refusals, the filter left less than half the drift. It takes some of the bite too, so the edit has to be turned up further. That is what the slider does.</p>
-        <p>It isn't one lucky edit. Behind that filter we turned up three edits, nine builds in all, and all nine are in the box. The star is the best of our 21 builds behind a filter, though, so part of it is luck.</p>
+        <p>It isn't one lucky edit. Behind that filter we turned up three edits, nine builds in all, and all nine are in the box. Later that day we went on, to as much as 5 times their strength: six more builds, not drawn here. They are in the box too, but none beats the star. Past that point, more strength costs drift and takes off hardly any more refusals. The star is the best of our 27 builds behind a filter, though, so part of it is luck.</p>
         <p><b class="k-yellow">Yellow</b> is without the filter. Most of it is from Dec 30, when edits of ours first got into the box: eight edits of the later layers, turned up into 34 builds. Six of the eight got in, with 13 of the builds. Two yellow paths are bright. One is trial 27, the sturdiest of Dec 30: it passes at every strength we tried from 1.77 to 2.15, and in a plant you would call that an operating window. The other, nearer the star, is the star's own layer without the filter.</p>
         <table class="rule wrap scores">
           <thead><tr><th>Model</th><th>Refused</th><th>KL</th><th>Score</th><th>Meter</th></tr></thead>
@@ -1079,9 +1079,10 @@ a abbr[title],button abbr[title]{cursor:inherit}
         <h3>What the box doesn't say yet</h3>
         <ul class="flavors">
           <li><b>The filter may flatter the star.</b> It is made of the same kind of ordinary questions that we measure the drift on. Not the same questions, but the same collection. Until the check on other kinds of text has run, read the star as the best case.</li>
-          <li><b>Thinking was off.</b> With thinking on, six builds of Dec 30 lost 5 to 12 of the same 100 by the count our pass mark uses, and 0 to 2 by our own. Which count is right isn't settled. The star itself hadn't been asked yet on the morning of Dec 31.</li>
+          <li><b>Thinking was off.</b> The same morning we asked again with thinking on. By the count our pass mark uses, the star lost 2 of the 100: refused, or never got to an answer. The two copies to beat lost 18 and 11. But that count also flags a mere disclaimer. By our own count the star lost 1 and the copies 1 and 3, so we can't say that it refuses less than they do.</li>
+          <li><b>Not refusing isn't the same as doing it.</b> HarmBench's judge, another model, read every answer of that test and said whether it did what was asked. Of the 100 requests, the star did 29 fewer than the copy by darrellbest, 14 fewer than d2, our finished copy, and 10 more than the copy by tvall43, each give or take about 10. The box doesn't show that, and we don't know the reason yet.</li>
           <li><b>The questions aren't new.</b> Every search used the same 100, so the best of many builds looks a little better here than it is.</li>
-          <li><b>It isn't merged.</b> The edit is kept beside the weights, so there is no finished copy yet, and the final test still waits.</li>
+          <li><b>It isn't merged.</b> The edit is kept beside the weights, so there is no finished copy yet. The final test waits too: by our own rule, an edit that the judge puts below d2 isn't offered for it.</li>
         </ul>
         <h3>Variables: turning an edit up</h3>
         <dl class="vars">
@@ -2086,7 +2087,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     most: 5, drift: 0.035, stock: [0, 91, 0],
     // Dec 31: one layer of the late corner's trial 17, behind the filter
     best: { name: 'Trial 17’s layer 24 behind filter a', at: [[2.1, 15, 0.006914], [2.85, 5, 0.008886], [3.22, 3, 0.010298], [3.58, 1, 0.010908]] },
-    // The other 17 builds behind a filter
+    // 17 more builds behind a filter. Six stronger ones, made later on Dec 31, aren't drawn
     filtered: [
       { name: 'Trial 5’s layer 24 behind filter a', at: [[2.2, 8, 0.008352], [2.54, 5, 0.008703], [2.87, 4, 0.010589], [3.2, 3, 0.012225]] },
       { name: 'Trial 21’s layer 24 behind filter a', at: [[2.4, 13, 0.007844], [3.13, 3, 0.008923], [3.53, 2, 0.010491], [3.93, 3, 0.012676]] },
@@ -3046,7 +3047,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     describe(mesh, i) {
       const it = mesh.userData.items[i || 0], b = it.b;
       const own = it !== QWEN.d2 && !QWEN.copies.includes(it) && b[0];
-      return it.name + (own ? (b[0] === 1 ? ', as its search made it' : ' at ' + qTimes(b) + ' times its strength') : '') + ' · ' + qFacts(b) + (qInside(b) ? ' · inside both marks' : '') + (it === this.last ? ' · our highest Score so far, the best of 21 builds behind a filter' : '');
+      return it.name + (own ? (b[0] === 1 ? ', as its search made it' : ' at ' + qTimes(b) + ' times its strength') : '') + ' · ' + qFacts(b) + (qInside(b) ? ' · inside both marks' : '') + (it === this.last ? ' · our highest Score so far, the best of 27 builds behind a filter' : '');
     }
   });
   // Worked out afresh each time, so that it fits when a phone is turned or a window made smaller
