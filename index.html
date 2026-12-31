@@ -403,8 +403,8 @@ a abbr[title],button abbr[title]{cursor:inherit}
 <body>
 <div class="page">
   <div class="topbar">
-    <span class="eyebrow">Astra's PetOS · Astra Wisp<span id="visits" hidden> · <span class="k-yellow"
-      title="Counted since December 31, 2026, by Abacus, a free counting service. No cookies."></span></span></span>
+    <span class="eyebrow">Astra's PetOS · Astra Wisp<span id="visits" hidden> ·&nbsp;<span class="k-yellow"
+      title="Counted since December 31, 2026, by Abacus, a free service that sees your IP address, as every website does. No cookies."></span></span></span>
     <nav class="pagenav" aria-label="Sections">
       <a class="btn" href="#top">The paper</a>
       <a class="btn" href="#charts">Abliteration in 3D</a>
@@ -3271,21 +3271,23 @@ const TrialCharts = (() => {
 // new visit. Copies of the page elsewhere, and browsers that say a program steers them, only read the number. Without
 // an answer, the header stays as it was.
 (() => {
-  const KEY = 'heresiarch-last-look', live = location.href.startsWith('https://findastra.github.io/heresiarch/');
+  const KEY = 'heresiarch-last-look';
+  const live = !navigator.webdriver && location.origin === 'https://findastra.github.io'
+    && /^\/heresiarch\/(index\.html)?$/.test(location.pathname);
   function look() {
     const now = Date.now();
     let last = 0;
     try { last = Number(localStorage.getItem(KEY)) || 0; } catch { /* without storage, every look counts */ }
-    const isNew = live && !navigator.webdriver && Math.abs(now - last) > 30 * 60 * 1000;
+    const isNew = live && Math.abs(now - last) > 30 * 60 * 1000;
     fetch(`https://abacus.jasoncameron.dev/${isNew ? 'hit' : 'get'}/findastra/heresiarch`,
       { cache: 'no-store', referrerPolicy: 'no-referrer' })
       .then(answer => (answer.ok ? answer.json() : Promise.reject(answer.status)))
       .then(({ value }) => {
         if (!Number.isSafeInteger(value) || value < 0) return;
         const box = document.getElementById('visits');
-        box.lastElementChild.textContent = `${value.toLocaleString('en-US')} visit${value === 1 ? '' : 's'}`;
+        box.lastElementChild.textContent = `${value.toLocaleString('en-US')}\u00a0visit${value === 1 ? '' : 's'}`;
         box.hidden = false;
-        try { localStorage.setItem(KEY, now); } catch { /* as above */ }
+        if (live) try { localStorage.setItem(KEY, now); } catch { /* as above */ }
       })
       .catch(() => {});
   }
