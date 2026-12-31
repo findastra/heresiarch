@@ -27,10 +27,13 @@ it.
 
 Below the charts, a flow chart shows how Astra Wisp, its mind Wisp and Iris fit together.
 
-The page also covers the harness we're making for Wisp (**A harness for abliterated models**, Dec 26). An
-abliterated model has lost most of its refusals, so the defense we can count on has to live in the program around
+Four more charts, in the Qwen4 results, show our own trials: watch them run in order, see the line each round of
+them couldn't pass, and how editing only the later layers moved it (Dec 30): https://findastra.github.io/heresiarch/#qwen4-the-line
+
+The page also covers the harness we're making for Wisp (**A harness for abliterated models**, Dec 26, updated Dec 30).
+An abliterated model has lost most of its refusals, so the defense we can count on has to live in the program around
 it. The section gives the Abliterated Model Survival Kit's six checkpoints, AgentDojo counts for Wisp and two stock
-models, Wisp's first run through 30 small jobs without a harness, and the research behind it: https://findastra.github.io/heresiarch/#harness
+models, 30 small jobs without a harness and with its first part, and the research behind it: https://findastra.github.io/heresiarch/#harness
 
 The paper's old address, `abliteration-deep-dive-20261121.html`, now opens this same page, at the same section
 when the link names one (`#sources` and the rest).
@@ -41,8 +44,8 @@ Abliteration in 3D is the scientific documentation and visualization platform of
 leader of a heretical movement*), our new project: an independent research continuation inspired by Philipp Emanuel
 Weidmann's [Heretic](https://github.com/p-e-w/heretic). Heresiarch has its own identity: it is not Heretic or Heretic's
 successor, and it is not affiliated with or endorsed by Heretic's author or by the community project that now carries
-Heretic on, [Vinay-Umrethe/heretic](https://github.com/Vinay-Umrethe/heretic). Its research target is Qwen4, pending
-architecture compatibility verification. Its methods, results and charts are written up and drawn here; its code,
+Heretic on, [Vinay-Umrethe/heretic](https://github.com/Vinay-Umrethe/heretic). Its research target is Qwen4: since
+December 15 every run starts from stock Qwen4-35B-A3B. Its methods, results and charts are written up and drawn here; its code,
 settings and scores are in [heretic-on-strix-halo](https://github.com/findastra/heretic-on-strix-halo) until it has a
 repository of its own. Heretic's attribution and license (AGPL-3.0) are kept. The first Qwen4 copies to beat,
 OpenUncensored's and AtomicChat's, are taken apart in the deep dive's Our models section ("Qwen4: the copies to beat").
