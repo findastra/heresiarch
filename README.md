@@ -24,7 +24,7 @@ it.
 7. Heretic's search
 8. Models compared
 9. Running it on AMD: ROCm, the missing kernels, and why the fastest experts code matters
-10. Our Qwen4: turn a real edit of ours up and watch it land inside both marks (Dec 30 and 31),
+10. Our Qwen4: turn our best edit up and watch it land inside both marks, on our highest Score (Dec 31),
     https://findastra.github.io/heresiarch/#our-qwen4
 
 Below the charts, a flow chart shows how Astra Wisp, its mind Wisp and Iris fit together.
