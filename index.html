@@ -532,7 +532,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
         <span class="wordout" data-ctl="amd" id="kRead" aria-live="polite">Missing: the work takes the slow detour on the right.</span>
         <span class="wordout" data-ctl="methods" id="mNote" aria-live="polite">Stock: nothing removed. This is the twin we always keep.</span>
         <label class="ctl" data-ctl="our-qwen4">Strength <input type="range" id="qStep" min="0" max="8" step="1" value="4"><output id="qOut" for="qStep">2.05×</output></label>
-        <button class="btn" type="button" data-ctl="our-qwen4" id="qPlay" aria-pressed="false">Play</button>
+        <button class="btn" type="button" data-ctl="our-qwen4" id="qPlay">Play</button>
         <span class="seg" data-ctl="our-qwen4" role="group" aria-label="Where to look from" id="qViews">
           <button class="btn" type="button" id="qFar" aria-pressed="true">Whole path</button>
           <button class="btn" type="button" id="qNear" aria-pressed="false">Inside the box</button>
@@ -1031,7 +1031,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
 
       <article data-panel="our-qwen4" hidden>
         <h2>Our Qwen4, inside the green box</h2>
-        <p class="summary"><b>In short:</b> on Dec 30, our own edits got Qwen4 inside both of today's marks for the first time: at most 5 of 100 test questions refused, and a drift (KL) of at most 0.035. Trial 27 is the sturdiest of them. Press Play and watch it get there.</p>
+        <p class="summary"><b>In short:</b> on Dec 30, our own edits got Qwen4 inside both of today's marks for the first time: at most 5 of 100 test questions refused, and a drift (KL) of at most 0.035. Trial 27 is the sturdiest of them. Press Play, or drag the slider, and watch it get there.</p>
         <div class="plain" role="group" aria-label="Plain words key">
           <p class="plain-title">Plain words</p>
           <dl>
@@ -1051,7 +1051,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
           <div class="axis-row" data-axis="y"><span class="axis-chip ax-y">Y</span><div><b>Drift (KL).</b><span class="dir">↑ Up: more changed from stock. The roof of the box is the mark, 0.035.</span></div></div>
           <div class="axis-row" data-axis="z"><span class="axis-chip ax-z">Z</span><div><b>Strength of the edit.</b><span class="dir">Toward you: more of the edit. Stock is at the back, at 0.</span></div></div>
           <details><summary>More about the box and the lines</summary>
-            <p>The side wall of the box stands between 5 and 6 refused, because refusals are whole numbers. The box runs along the whole strength axis, because the marks don't care how strong an edit is.</p>
+            <p>The side wall of the box stands between 5 and 6 refused, because refusals are whole numbers. The box runs along every strength we built, because the marks don't care how strong an edit is.</p>
             <p>The lines only join the dots; between them, nothing was measured. The two copies to beat and d2 come in one strength, so they are drawn at 1.</p>
           </details>
         </div>
@@ -1111,7 +1111,7 @@ a abbr[title],button abbr[title]{cursor:inherit}
         <p class="means">95% or more means both marks are met. For the star, the drift is the closer call of the two, so the drift sets its Score.</p>
         <h3>Whose ideas</h3>
         <p>Where to edit, the later layers, was Astra's idea. How hard, turning a gentle edit up, was Claude's. Both stand on Heretic's ARA by Philipp Emanuel Weidmann, and on the shape of the copies by darrellbest and tvall43.</p>
-        <p class="try"><b>Try this:</b> press <b>Inside the box</b>, then point at a dot, or tap it, for its numbers. Press 2D for the flat picture: refusals against drift.</p>
+        <p class="try" id="qTry"><b>Try this:</b> press <b>Inside the box</b>, then point at a dot, or tap it, for its numbers. Press 2D for the flat picture: refusals against drift.</p>
         <p class="aside">The whole story, with all 34 builds of Dec 30: <a href="#qwen4-later-layers">Later layers, turned up</a>. And what thinking changes: <a href="#qwen4-thinking-on">With thinking on</a>.</p>
       </article>
     </aside>
@@ -2085,7 +2085,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
   // Without 3D the picture of chart 1 stays; a note appears only once someone tries to turn it or pick a chart.
   function noGL(text) {
     dropWait();
-    ['qPlay', 'qViews'].forEach(id => document.getElementById(id).remove());
+    ['qPlay', 'qViews', 'qTry'].forEach(id => document.getElementById(id).remove());
     stageNote(text);
     const m = stageEl.lastElementChild;
     document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { m.hidden = false; }));
@@ -2911,14 +2911,14 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
       if (this.tour) { this.stop(); return; }
       if (reduceMotion) { this.go((this.step + 1) % Q_STEPS.length); return; }
       this.hands = false; this.step = this.u = 0; this.tour = [1, 2, 3, 4, 5, 6, 7, 8, Q_REST]; this.wait = 1.2;
-      const b = document.getElementById('qPlay'); b.textContent = 'Stop'; b.setAttribute('aria-pressed', 'true');
+      document.getElementById('qPlay').textContent = 'Stop';
       document.getElementById('qRead').setAttribute('aria-live', 'off');
       this.look(false); this.pose(); this.arrive();
     },
     stop() {
       if (!this.tour) return;
       this.tour = null;
-      const b = document.getElementById('qPlay'); b.textContent = 'Play'; b.setAttribute('aria-pressed', 'false');
+      document.getElementById('qPlay').textContent = 'Play';
       document.getElementById('qRead').setAttribute('aria-live', 'polite');
     },
     // Two places to look from: the whole path, or close to the box
@@ -2930,7 +2930,7 @@ row_normalization = &quot;full&quot;           # norm-preserving: together = MPO
     },
     // The first look starts the tour by itself; leaving the chart ends it, and the ball goes where the tour would have
     enter() { if (this.seen) return; this.seen = true; if (!reduceMotion) this.play(); },
-    leave() { if (this.tour) { this.stop(); this.step = Q_REST; } this.u = this.step; if (this.path) { this.pose(); this.arrive(); } },
+    leave() { if (this.tour) this.step = Q_REST; this.u = this.step; if (this.path) { this.pose(); this.arrive(); } this.stop(); },
     update(dt) {
       this.t += dt;
       // A phone that is turned, or a window that changes size, gets the places made for it, unless a hand moved the camera
