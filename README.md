@@ -38,6 +38,10 @@ An abliterated model has lost most of its refusals, so the defense we can count 
 it. The section gives the Abliterated Model Survival Kit's six checkpoints, AgentDojo counts for Wisp and two stock
 models, 30 small jobs without a harness and with its first part, and the research behind it: https://findastra.github.io/heresiarch/#harness
 
+After the harness comes **A business model, for later** (Dec 31): seats instead of tokens, a break-even chart whose
+numbers you can change, who gets a seat and what ends it, and what has to be done first. It is a plan; nothing is for
+sale: https://findastra.github.io/heresiarch/#business-model
+
 The paper's old address, `abliteration-deep-dive-20261121.html`, now opens this same page, at the same section
 when the link names one (`#sources` and the rest).
 
