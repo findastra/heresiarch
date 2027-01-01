@@ -29,9 +29,10 @@ it.
 
 Below the charts, a flow chart shows how Astra Wisp, its mind Wisp and Iris fit together.
 
-Six more charts, in the Qwen4 results, show our own trials: watch them run in order, see the line each round of
+Seven more charts, in the Qwen4 results, show our own trials: watch them run in order, see the line each round of
 them couldn't pass, and how editing only the later layers moved it (Dec 30): https://findastra.github.io/heresiarch/#qwen4-the-line
 Then which layers an edit needs, and what a filter in front of one of them does (Dec 31): https://findastra.github.io/heresiarch/#qwen4-one-layer
+And the best of those edits with thinking on, beside the two copies to beat (Dec 31): https://findastra.github.io/heresiarch/#qwen4-filter-thinking
 
 The page also covers the harness we're making for Wisp (**A harness for abliterated models**, Dec 26, updated Dec 30).
 An abliterated model has lost most of its refusals, so the defense we can count on has to live in the program around
